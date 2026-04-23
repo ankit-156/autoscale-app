@@ -264,7 +264,6 @@ const nav = (active = '') => `
     <a href="/"          class="nl ${active==='home'      ?'on':''}">🏠 Home</a>
     <a href="/dashboard" class="nl ${active==='dashboard' ?'on':''}">📊 Dashboard</a>
     <a href="/health"    class="nl ${active==='health'    ?'on':''}">❤️ Health</a>
-    <a href="/team"      class="nl ${active==='team'      ?'on':''}">👥 Team</a>
     <a href="/about"     class="nl ${active==='about'     ?'on':''}">📋 About</a>
     <a href="/aws"       class="nl ${active==='aws'       ?'on':''}">☁️ AWS</a>
     <a href="/logs"      class="nl ${active==='logs'      ?'on':''}">📜 Logs</a>
@@ -275,8 +274,7 @@ const nav = (active = '') => `
 
 const foot = () => `
 <div class="foot">
-  ☁️ AWS EC2 · ALB · Auto Scaling Group · CloudWatch &nbsp;|&nbsp; 23CSH-351 Cloud Computing &nbsp;|&nbsp; Chandigarh University © 2026<br>
-  Ankit Attri (23BCS13692) &nbsp;·&nbsp; Harshit (23BCS11311) &nbsp;·&nbsp; Prahlad (23BCS11472)
+  ☁️ AWS EC2 · ALB · Auto Scaling Group · CloudWatch &nbsp;|&nbsp; Cloud Computing Project © 2026
 </div>`;
 
 const html = (title, active, body) => `<!DOCTYPE html>
@@ -305,10 +303,6 @@ app.get('/', (req, res) => {
 .fc .fi2{font-size:1.8rem;margin-bottom:8px}
 .fc h3{color:#e2e8f0;font-size:.9rem;margin-bottom:5px}
 .fc p{color:#374151;font-size:.78rem;line-height:1.6}
-.tstrip{max-width:800px;margin:0 auto 50px;text-align:center}
-.tcards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.tc2{background:#0d1117;border:1px solid #161b22;border-radius:12px;padding:18px 22px;min-width:190px;text-align:center;transition:border-color .3s}
-.tc2:hover{border-color:#21262d}
 </style>
 <div class="hero">
   <div style="margin-bottom:16px"><span class="badge badge-green">🟢 Instance Online &nbsp;·&nbsp; ${os.hostname()}</span></div>
@@ -317,7 +311,7 @@ app.get('/', (req, res) => {
   <div class="hbtns">
     <a href="/dashboard" class="btn btn-pr">📊 Live Dashboard</a>
     <a href="/aws"       class="btn btn-su">☁️ AWS Architecture</a>
-    <a href="/team"      class="btn btn-se">👥 Team</a>
+    <a href="/about"     class="btn btn-se">📋 About</a>
     <a href="/viva"      class="btn btn-se">🎤 Viva Prep</a>
   </div>
 
@@ -340,33 +334,8 @@ app.get('/', (req, res) => {
     <div class="fc"><div class="fi2">☁️</div><h3>AWS Architecture</h3><p>Full visual walkthrough of EC2, AMI, ALB, ASG, CloudWatch stack</p></div>
     <div class="fc"><div class="fi2">📜</div><h3>Request Logs</h3><p>Live log of last 20 requests with method, IP, path and timestamp</p></div>
     <div class="fc"><div class="fi2">🎤</div><h3>Viva Q&amp;A</h3><p>20 viva questions with detailed answers + demo steps + common mistakes</p></div>
-    <div class="fc"><div class="fi2">👥</div><h3>Team Dashboard</h3><p>Member profiles, roll numbers, individual tasks and project summary</p></div>
     <div class="fc"><div class="fi2">🔁</div><h3>Auto Scaling</h3><p>CPU &gt; 50% → new instance. CPU drops → terminate. Min:1 Des:2 Max:4</p></div>
     <div class="fc"><div class="fi2">📈</div><h3>Perf Snapshots</h3><p>Periodic memory and CPU snapshots stored in memory for trend display</p></div>
-  </div>
-
-  <div class="tstrip">
-    <div class="sl" style="text-align:center">👨‍💻 Project Team — Chandigarh University</div>
-    <div class="tcards">
-      <div class="tc2">
-        <div class="av av-a" style="width:52px;height:52px;font-size:1.2rem">A</div>
-        <div style="color:#e2e8f0;font-weight:700;font-size:.95rem">Ankit Attri</div>
-        <div style="color:#374151;font-size:.78rem;margin:3px 0">23BCS13692</div>
-        <span class="badge badge-purple">Backend + App Dev</span>
-      </div>
-      <div class="tc2">
-        <div class="av av-h" style="width:52px;height:52px;font-size:1.2rem">H</div>
-        <div style="color:#e2e8f0;font-weight:700;font-size:.95rem">Harshit</div>
-        <div style="color:#374151;font-size:.78rem;margin:3px 0">23BCS11311</div>
-        <span class="badge badge-blue">AWS Setup + EC2</span>
-      </div>
-      <div class="tc2">
-        <div class="av av-p" style="width:52px;height:52px;font-size:1.2rem">P</div>
-        <div style="color:#e2e8f0;font-weight:700;font-size:.95rem">Prahlad</div>
-        <div style="color:#374151;font-size:.78rem;margin:3px 0">23BCS11472</div>
-        <span class="badge badge-green">Scaling + Monitor</span>
-      </div>
-    </div>
   </div>
 </div>`));
 });
@@ -542,106 +511,17 @@ app.get('/health', (req, res) => {
     platform    : `${os.platform()} ${os.arch()}`,
     pid         : process.pid,
     project     : 'AWS Auto Scaling — Cloud Computing 2026',
-    university  : 'Chandigarh University',
-    course      : '23CSH-351',
-    team        : ['Ankit Attri 23BCS13692','Harshit 23BCS11311','Prahlad 23BCS11472'],
     aws         : { service:'EC2+ALB+ASG', policy:'CPU Target 50%', min:1, desired:2, max:4 },
   });
 });
 
 // ═══════════════════════════════════════════════════════════
-//  ROUTE 4 — TEAM
-// ═══════════════════════════════════════════════════════════
-app.get('/team', (req, res) => {
-  res.send(html('Team', 'team', `
-<div class="pg">
-  <div class="ph" style="text-align:center">
-    <h1>👥 Project Team</h1>
-    <p>23CSH-351 Cloud Computing · B.Tech CSE 2023 · Chandigarh University</p>
-  </div>
-
-  <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:28px">
-
-    <!-- ANKIT -->
-    <div class="card" style="width:300px">
-      <div style="text-align:center;margin-bottom:18px">
-        <div class="av av-a">A</div>
-        <div style="color:#f1f5f9;font-size:1.15rem;font-weight:700">Ankit Attri</div>
-        <div class="cs" style="font-size:.8rem;margin:4px 0">23BCS13692</div>
-        <span class="badge badge-purple">Member 1 — Backend Dev</span>
-      </div>
-      <div style="display:flex;gap:10px;justify-content:center;margin-bottom:16px">
-        <div style="background:#080d1a;border:1px solid #0f172a;border-radius:8px;padding:8px 12px;text-align:center"><div class="cb" style="font-weight:700">8</div><div class="cs" style="font-size:.68rem">Routes</div></div>
-        <div style="background:#080d1a;border:1px solid #0f172a;border-radius:8px;padding:8px 12px;text-align:center"><div class="cp" style="font-weight:700">2k+</div><div class="cs" style="font-size:.68rem">Lines</div></div>
-        <div style="background:#080d1a;border:1px solid #0f172a;border-radius:8px;padding:8px 12px;text-align:center"><div class="cg" style="font-weight:700">✅</div><div class="cs" style="font-size:.68rem">Done</div></div>
-      </div>
-      <div>
-        ${['Node.js Express App Development','/ Home page with all features','/health endpoint for AWS ALB','/dashboard — real-time metrics','/team /about /aws /logs /viva pages','PM2 process management setup','Middleware — request logger','GitHub repo + README'].map(t => `<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #0d1117;font-size:.82rem;color:#6b7280"><span style="color:#4ade80">✅</span>${t}</div>`).join('')}
-      </div>
-    </div>
-
-    <!-- HARSHIT -->
-    <div class="card" style="width:300px">
-      <div style="text-align:center;margin-bottom:18px">
-        <div class="av av-h">H</div>
-        <div style="color:#f1f5f9;font-size:1.15rem;font-weight:700">Harshit</div>
-        <div class="cs" style="font-size:.8rem;margin:4px 0">23BCS11311</div>
-        <span class="badge badge-blue">Member 2 — AWS Setup</span>
-      </div>
-      <div style="display:flex;gap:10px;justify-content:center;margin-bottom:16px">
-        <div style="background:#080d1a;border:1px solid #0f172a;border-radius:8px;padding:8px 12px;text-align:center"><div class="cb" style="font-weight:700">5</div><div class="cs" style="font-size:.68rem">AWS Tasks</div></div>
-        <div style="background:#080d1a;border:1px solid #0f172a;border-radius:8px;padding:8px 12px;text-align:center"><div class="cb" style="font-weight:700">EC2</div><div class="cs" style="font-size:.68rem">Primary</div></div>
-        <div style="background:#080d1a;border:1px solid #0f172a;border-radius:8px;padding:8px 12px;text-align:center"><div class="cg" style="font-weight:700">✅</div><div class="cs" style="font-size:.68rem">Done</div></div>
-      </div>
-      <div>
-        ${['EC2 Launch — Amazon Linux 2 t2.micro','Security Group: ports 22 / 80 / 3000','SSH + install Node.js Git PM2','Deploy app + pm2 startup + pm2 save','Create AMI (AutoScaleApp-v1)','Create Launch Template','Create Target Group port 3000 + /health','Create Application Load Balancer'].map(t => `<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #0d1117;font-size:.82rem;color:#6b7280"><span style="color:#4ade80">✅</span>${t}</div>`).join('')}
-      </div>
-    </div>
-
-    <!-- PRAHLAD -->
-    <div class="card" style="width:300px">
-      <div style="text-align:center;margin-bottom:18px">
-        <div class="av av-p">P</div>
-        <div style="color:#f1f5f9;font-size:1.15rem;font-weight:700">Prahlad</div>
-        <div class="cs" style="font-size:.8rem;margin:4px 0">23BCS11472</div>
-        <span class="badge badge-green">Member 3 — Scaling</span>
-      </div>
-      <div style="display:flex;gap:10px;justify-content:center;margin-bottom:16px">
-        <div style="background:#080d1a;border:1px solid #0f172a;border-radius:8px;padding:8px 12px;text-align:center"><div class="cg" style="font-weight:700">ASG</div><div class="cs" style="font-size:.68rem">Primary</div></div>
-        <div style="background:#080d1a;border:1px solid #0f172a;border-radius:8px;padding:8px 12px;text-align:center"><div class="cg" style="font-weight:700">50%</div><div class="cs" style="font-size:.68rem">CPU Trigger</div></div>
-        <div style="background:#080d1a;border:1px solid #0f172a;border-radius:8px;padding:8px 12px;text-align:center"><div class="cg" style="font-weight:700">✅</div><div class="cs" style="font-size:.68rem">Done</div></div>
-      </div>
-      <div>
-        ${['Create Auto Scaling Group (ASG)','Attach ALB to Auto Scaling Group','Set Min:1 Desired:2 Max:4','Target Tracking Policy — CPU 50%','Install stress + load testing','Apache Bench (ab) external test','CloudWatch metrics + screenshots','Viva documentation + demo prep'].map(t => `<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #0d1117;font-size:.82rem;color:#6b7280"><span style="color:#4ade80">✅</span>${t}</div>`).join('')}
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Work Summary Table -->
-  <div class="card">
-    <div class="ch"><span class="ct">📊 Project Work Summary</span></div>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Member</th><th>Roll No</th><th>Phase</th><th>Key Deliverables</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr><td class="cp" style="font-weight:700">Ankit Attri</td><td>23BCS13692</td><td>Phase 1</td><td>Node.js App, All Routes, PM2, GitHub Push</td><td><span class="badge badge-green">✅ Complete</span></td></tr>
-          <tr><td class="cb" style="font-weight:700">Harshit</td><td>23BCS11311</td><td>Phase 2–6</td><td>EC2, AMI, Launch Template, ALB, Target Group</td><td><span class="badge badge-green">✅ Complete</span></td></tr>
-          <tr><td class="cg" style="font-weight:700">Prahlad</td><td>23BCS11472</td><td>Phase 7–10</td><td>ASG, Scaling Policy, Load Testing, CloudWatch</td><td><span class="badge badge-green">✅ Complete</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>`));
-});
-
-// ═══════════════════════════════════════════════════════════
-//  ROUTE 5 — ABOUT
+//  ROUTE 4 — ABOUT
 // ═══════════════════════════════════════════════════════════
 app.get('/about', (req, res) => {
   res.send(html('About', 'about', `
 <div class="pg">
-  <div class="ph"><h1>📋 Project Overview</h1><p>Auto-Scaling Web App on AWS · 23CSH-351 Cloud Computing · Chandigarh University 2026</p></div>
+  <div class="ph"><h1>📋 Project Overview</h1><p>Auto-Scaling Web App on AWS · Cloud Computing Project 2026</p></div>
 
   <div class="card" style="margin-bottom:18px">
     <div class="ch"><span class="ct">🎯 Objective</span></div>
@@ -679,7 +559,7 @@ app.get('/about', (req, res) => {
       <div class="ch"><span class="ct">📝 Project Steps</span></div>
       <div class="tl">
         ${[
-          ['p','Phase 1 — Build Node.js App','Express routes: / /health /dashboard /team /about /aws /logs /viva. PM2 + GitHub.'],
+          ['p','Phase 1 — Build Node.js App','Express routes: / /health /dashboard /about /aws /logs /viva. PM2 + GitHub.'],
           ['b','Phase 2 — Launch EC2','Amazon Linux 2, t2.micro. Security Group: ports 22, 80, 3000.'],
           ['b','Phase 3 — Deploy App','SSH, install Node+Git, git clone, npm install, pm2 start + save.'],
           ['b','Phase 4 — Create AMI','Snapshot running EC2 as image AutoScaleApp-v1. Scaling template.'],
@@ -743,7 +623,7 @@ app.get('/about', (req, res) => {
 });
 
 // ═══════════════════════════════════════════════════════════
-//  ROUTE 6 — AWS ARCHITECTURE
+//  ROUTE 5 — AWS ARCHITECTURE
 // ═══════════════════════════════════════════════════════════
 app.get('/aws', (req, res) => {
   res.send(html('AWS Architecture', 'aws', `
@@ -825,7 +705,7 @@ app.get('/aws', (req, res) => {
 });
 
 // ═══════════════════════════════════════════════════════════
-//  ROUTE 7 — LOGS
+//  ROUTE 6 — LOGS
 // ═══════════════════════════════════════════════════════════
 app.get('/logs', (req, res) => {
   res.send(html('Request Logs', 'logs', `
@@ -875,7 +755,6 @@ app.get('/logs', (req, res) => {
           <tr><td class="cb" style="font-weight:700">/</td><td class="cs">Home page with project overview</td><td class="cs">Visitors</td></tr>
           <tr><td class="cb" style="font-weight:700">/dashboard</td><td class="cs">Live server metrics dashboard</td><td class="cs">Team / Demo</td></tr>
           <tr><td class="cb" style="font-weight:700">/health</td><td class="cs">JSON health status endpoint</td><td class="cr" style="font-weight:600">AWS ALB ← Critical</td></tr>
-          <tr><td class="cb" style="font-weight:700">/team</td><td class="cs">Team members and task breakdown</td><td class="cs">Viva</td></tr>
           <tr><td class="cb" style="font-weight:700">/about</td><td class="cs">Project overview and steps</td><td class="cs">Viva</td></tr>
           <tr><td class="cb" style="font-weight:700">/aws</td><td class="cs">AWS architecture and components</td><td class="cs">Viva</td></tr>
           <tr><td class="cb" style="font-weight:700">/logs</td><td class="cs">Request logs and route guide</td><td class="cs">Monitoring</td></tr>
@@ -888,7 +767,7 @@ app.get('/logs', (req, res) => {
 });
 
 // ═══════════════════════════════════════════════════════════
-//  ROUTE 8 — VIVA PREP
+//  ROUTE 7 — VIVA PREP
 // ═══════════════════════════════════════════════════════════
 app.get('/viva', (req, res) => {
   const qna = [
@@ -1025,16 +904,10 @@ app.listen(PORT, () => {
   console.log(`║  🏠 Home       →  http://localhost:${PORT}/          ║`);
   console.log(`║  📊 Dashboard  →  http://localhost:${PORT}/dashboard  ║`);
   console.log(`║  ❤️  Health    →  http://localhost:${PORT}/health     ║`);
-  console.log(`║  👥 Team       →  http://localhost:${PORT}/team       ║`);
   console.log(`║  📋 About      →  http://localhost:${PORT}/about      ║`);
   console.log(`║  ☁️  AWS        →  http://localhost:${PORT}/aws        ║`);
   console.log(`║  📜 Logs       →  http://localhost:${PORT}/logs       ║`);
   console.log(`║  🎤 Viva       →  http://localhost:${PORT}/viva       ║`);
-  console.log('╠═══════════════════════════════════════════════╣');
-  console.log('║  👤 Ankit Attri     — 23BCS13692              ║');
-  console.log('║  👤 Harshit         — 23BCS11311              ║');
-  console.log('║  👤 Prahlad         — 23BCS11472              ║');
-  console.log('║  🏫 Chandigarh University — 23CSH-351         ║');
   console.log('╚═══════════════════════════════════════════════╝');
   console.log('');
 });
